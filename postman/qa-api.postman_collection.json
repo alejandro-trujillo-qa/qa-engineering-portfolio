@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "QA API Portfolio",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pruebas API contra JSONPlaceholder (datos p\u00fablicos de demostraci\u00f3n)."
+  },
+  "item": [
+    {
+      "name": "GET post por id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('respuesta menor a 2000 ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "const body = pm.response.json();",
+              "pm.test('tiene id, userId, title y body', () => { pm.expect(body).to.have.all.keys('userId','id','title','body'); });",
+              "pm.test('id correcto', () => pm.expect(body.id).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET lista de usuarios",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('devuelve arreglo con usuarios', () => { pm.expect(body).to.be.an('array').with.length.above(0); });",
+              "pm.test('cada usuario tiene email', () => body.forEach(u => pm.expect(u.email).to.include('@')));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST crear post (demo)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/posts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"QA portfolio\", \"body\": \"Prueba de creaci\\u00f3n\", \"userId\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test('devuelve el t\u00edtulo enviado', () => pm.expect(body.title).to.eql('QA portfolio'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET recurso inexistente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

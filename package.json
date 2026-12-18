@@ -1,0 +1,17 @@
+{
+  "name": "alejandro-qa-engineering-portfolio",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Portafolio QA con automatización UI, pruebas API, rendimiento y validaciones SQL usando ejemplos públicos de demostración",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "ui:test": "cypress run",
+    "api:test": "newman run postman/qa-api.postman_collection.json -e postman/environment.json",
+    "perf:k6": "k6 run performance/k6-api-load.js"
+  },
+  "devDependencies": {
+    "cypress": "^13.0.0",
+    "newman": "^6.0.0"
+  }
+}
