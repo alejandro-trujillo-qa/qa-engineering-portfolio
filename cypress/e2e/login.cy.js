@@ -1,26 +1,32 @@
 import LoginPage from '../pages/LoginPage';
 import InventoryPage from '../pages/InventoryPage';
 
-describe('SauceDemo | Autenticación', () => {
-  const loginPage = new LoginPage();
-  const inventoryPage = new InventoryPage();
+describe('Inicio de sesión en SauceDemo', () => {
+  const login = new LoginPage();
+  const inventory = new InventoryPage();
 
   beforeEach(() => {
-    loginPage.visit();
+    login.visit();
   });
 
-  it('permite iniciar sesión con credenciales válidas', () => {
-    loginPage.login('standard_user', 'secret_sauce');
-    inventoryPage.assertLoaded();
+  it('Inicia sesión con un usuario válido', () => {
+    login.login('standard_user', 'secret_sauce');
+    inventory.assertLoaded();
   });
 
-  it('muestra un mensaje al enviar credenciales inválidas', () => {
-    loginPage.login('usuario_invalido', 'clave_invalida');
-    loginPage.errorMessage().should('be.visible').and('contain.text', 'Username and password do not match');
+  it('Muestra un error con credenciales incorrectas', () => {
+    login.login('usuario_invalido', 'clave_invalida');
+
+    login.errorMessage()
+      .should('be.visible')
+      .and('contain.text', 'Username and password do not match');
   });
 
-  it('valida el usuario y contraseña obligatorios', () => {
-    loginPage.submit();
-    loginPage.errorMessage().should('be.visible').and('contain.text', 'Username is required');
+  it('Valida los campos obligatorios', () => {
+    login.submit();
+
+    login.errorMessage()
+      .should('be.visible')
+      .and('contain.text', 'Username is required');
   });
 });
