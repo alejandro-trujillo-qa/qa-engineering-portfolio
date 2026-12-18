@@ -1,14 +1,19 @@
+
 class LoginPage {
   visit() {
     cy.visit('/');
   }
 
   enterUsername(username) {
-    cy.get('[data-test="username"]').clear().type(username);
+    cy.get('[data-test="username"]')
+      .clear()
+      .type(username);
   }
 
   enterPassword(password) {
-    cy.get('[data-test="password"]').clear().type(password, { log: false });
+    cy.get('[data-test="password"]')
+      .clear()
+      .type(password, { log: false });
   }
 
   submit() {
@@ -27,3 +32,4 @@ class LoginPage {
 }
 
 export default LoginPage;
+
